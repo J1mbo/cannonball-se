@@ -227,6 +227,30 @@ re-enables the normal login prompt on `tty1`. A state file,
 precisely. The appliance assets themselves (theme, systemd unit template, splash image, the
 uninstall script) live under `res/appliance/` in the repository.
 
+### Arch Linux based distributions
+
+`install-arch.sh` is a version of `install.sh` for distributions that use `pacman`, such as
+Arch Linux and CachyOS:
+
+```bash
+git clone https://github.com/J1mbo/cannonball-se.git
+cd cannonball-se
+bash install-arch.sh
+```
+
+It differs from `install.sh` as follows:
+
+- It runs `pacman -Syu`, which upgrades the whole system as well as installing the build
+  dependencies, because Arch does not support partial upgrades.
+- It has no appliance mode or overclock option (both are specific to Raspberry Pi OS).
+- Its udev rule limits `hidraw*` access to the `input` group, and it adds no `watchdog*` rule.
+
+Reboot afterwards, copy your ROMs into `roms/`, and run `build/cannonball-se` from the project
+folder (the game looks for `res/` and `roms/` relative to the folder it is started from).
+
+If there is no sound and the console shows `Error opening audio device`, select
+*Settings → Sound → Output Device → DEFAULT* in the game menu, then save the settings.
+
 ### Manual build (without the script)
 
 If you'd rather not hand a script `sudo` access, or you're on a distribution `install.sh`
